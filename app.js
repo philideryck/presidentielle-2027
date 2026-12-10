@@ -7,6 +7,7 @@
 (function () {
   'use strict';
 
+  var VUES = ['liste', 'comparer', 'candidats', 'actualites'];
   var CLE_STOCKAGE = 'fifi.propositions2027.v1';
   var MAX_COMPARAISON = 4;
 
@@ -100,7 +101,7 @@
     var s = lireStockage();
     var existeC = function (id) { return !!parCandidat[id]; };
     var existeT = function (id) { return !!parTheme[id]; };
-    if (['liste', 'comparer', 'candidats'].indexOf(s.vue) >= 0) etat.vue = s.vue;
+    if (VUES.indexOf(s.vue) >= 0) etat.vue = s.vue;
     if (Array.isArray(s.favoris)) s.favoris.forEach(function (id) { etat.favoris[id] = true; });
     if (Array.isArray(s.candidats)) etat.candidats = s.candidats.filter(existeC);
     if (Array.isArray(s.themes)) etat.themes = s.themes.filter(existeT);
@@ -109,12 +110,24 @@
 
     // Par défaut, on compare les deux candidats ayant le plus de propositions
     if (etat.cmpCandidats.length === 0) {
-      etat.cmpCandidats = candidatsTries().filter(function (c) { return c.nb > 0; }).slice(0, 2).map(function (c) { return c.id; });
+      etat.cmpCandidats = candidatsTries().filter(function (c) { return c.nb > 0 && !estRetire(c); }).slice(0, 2).map(function (c) { return c.id; });
     }
   }
 
+  function estRetire(c) { return c.statut === 'retire' ? 1 : 0; }
+
+  // Pastille de statut : « Retiré » ou « En suspens », rien pour un candidat déclaré
+  function badgeStatut(c) {
+    if (c.statut === 'retire') return el('span', { classe: 'statut statut--retire', texte: 'Retiré' + (c.retrait ? ' le ' + dateLisible(c.retrait, true) : '') });
+    if (c.statut === 'en-suspens') return el('span', { classe: 'statut statut--suspens', texte: 'En suspens' });
+    return null;
+  }
+
+  // Une source « indirecte » est un comparateur qui résume le programme, pas l'annonce d'origine
+  function estIndirecte(src) { return !!src && /comparateur|d'après|d’après/i.test(src.nom || ''); }
+
   function candidatsTries() {
-    return D.candidats.slice().sort(function (a, b) { return (b.nb - a.nb) || a.nom.localeCompare(b.nom, 'fr'); });
+    return D.candidats.slice().sort(function (a, b) { return (estRetire(a) - estRetire(b)) || (b.nb - a.nb) || a.nom.localeCompare(b.nom, 'fr'); });
   }
 
   /* ---------- Filtrage ---------- */
@@ -159,15 +172,19 @@
   function lienSource(src, court) {
     if (!src || !src.url) return el('span', { texte: 'Source non renseignée' });
     var libelle = (court ? '' : 'Source : ') + src.nom + (src.date ? ' · ' + dateLisible(src.date, true) : '');
-    return el('a', { classe: 'source', href: src.url, target: '_blank', rel: 'noopener noreferrer', title: 'Ouvrir la source dans un nouvel onglet' }, [libelle, el('span', { 'aria-hidden': 'true', texte: ' ↗' })]);
+    var lien = el('a', { classe: 'source', href: src.url, target: '_blank', rel: 'noopener noreferrer', title: 'Ouvrir la source dans un nouvel onglet' }, [libelle, el('span', { 'aria-hidden': 'true', texte: ' ↗' })]);
+    if (!estIndirecte(src)) return lien;
+    return el('span', { classe: 'source-bloc' }, [
+      el('span', { classe: 'indirecte', title: 'Mesure relevée par un comparateur de programmes : vérifie-la sur le site du candidat.', texte: 'via comparateur' }), lien
+    ]);
   }
 
   function carteProposition(p) {
     var c = parCandidat[p.candidat], t = parTheme[p.theme];
     var estFavori = !!etat.favoris[p.id];
-    return el('article', { classe: 'carte', style: { '--couleur': c.couleur } }, [
+    return el('article', { classe: 'carte' + (estRetire(c) ? ' carte--retire' : ''), style: { '--couleur': c.couleur } }, [
       el('div', { classe: 'carte__haut' }, [
-        el('span', { classe: 'carte__candidat' }, [avatar(c), el('span', {}, [c.nom, ' ', el('small', { texte: c.parti_court || '' })])]),
+        el('span', { classe: 'carte__candidat' }, [avatar(c), el('span', {}, [c.nom, ' ', el('small', { texte: c.parti_court || '' }), ' ', badgeStatut(c)])]),
         el('button', {
           type: 'button', classe: 'favori', 'aria-pressed': String(estFavori), 'data-favori': p.id,
           'aria-label': estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris', texte: estFavori ? '★' : '☆'
@@ -202,7 +219,7 @@
     var zc = $('puces-candidats'); zc.replaceChildren();
     candidatsTries().forEach(function (c) {
       if (!c.nb) return;
-      zc.appendChild(puce(c.nom, etat.candidats.indexOf(c.id) >= 0, { 'data-candidat': c.id }, c.couleur, c.nb));
+      zc.appendChild(puce(c.nom, etat.candidats.indexOf(c.id) >= 0, { 'data-candidat': c.id, classe: 'puce' + (estRetire(c) ? ' puce--retire' : ''), title: estRetire(c) ? 'Candidat retiré' : null }, c.couleur, c.nb));
     });
     var zt = $('puces-themes'); zt.replaceChildren();
     D.themes.forEach(function (t) {
@@ -304,16 +321,24 @@
   /* ---------- Rendu : vue candidats ---------- */
   function rendreCandidats() {
     var g = $('grille-candidats'); g.replaceChildren();
-    var avec = candidatsTries().filter(function (c) { return c.nb; });
-    var sans = D.candidats.filter(function (c) { return !c.nb; }).sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); });
-    $('aide-candidats').textContent = pluriel(D.candidats.length, 'candidat déclaré', 'candidats déclarés') +
-      ' au ' + dateLisible(D.mise_a_jour) + '. Touche une fiche pour voir ses propositions.';
+    var enLice = D.candidats.filter(function (c) { return !estRetire(c); });
+    var avec = candidatsTries().filter(function (c) { return c.nb && !estRetire(c); });
+    var sans = enLice.filter(function (c) { return !c.nb; }).sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); });
+    var retires = D.candidats.filter(estRetire);
+    var nbRetires = retires.length;
+    $('aide-candidats').textContent = pluriel(enLice.length, 'candidat déclaré', 'candidats déclarés') +
+      ' au ' + dateLisible(D.mise_a_jour) + (nbRetires ? ' (' + pluriel(nbRetires, 'retrait', 'retraits') + ' en fin de liste)' : '') + '. Touche une fiche pour voir ses propositions.';
 
     avec.forEach(function (c) {
       g.appendChild(el('button', { type: 'button', classe: 'fiche', 'data-voir': c.id }, ficheContenu(c)));
     });
     sans.forEach(function (c) {
       g.appendChild(el('div', { classe: 'fiche fiche--sans' }, ficheContenu(c)));
+    });
+    retires.forEach(function (c) {
+      g.appendChild(c.nb
+        ? el('button', { type: 'button', classe: 'fiche fiche--retire', 'data-voir': c.id }, ficheContenu(c))
+        : el('div', { classe: 'fiche fiche--retire' }, ficheContenu(c)));
     });
   }
 
@@ -324,7 +349,7 @@
     return [
       el('span', { style: { '--couleur': c.couleur }, classe: 'avatar', 'aria-hidden': 'true', texte: initiales(c.nom) }),
       el('div', {}, [
-        el('p', { classe: 'fiche__nom', texte: c.nom }),
+        el('p', { classe: 'fiche__nom' }, [c.nom, ' ', badgeStatut(c)]),
         el('p', { classe: 'fiche__parti', texte: c.parti }),
         meta.length ? el('p', { classe: 'fiche__meta', texte: meta.join(' · ') }) : null
       ]),
@@ -332,17 +357,43 @@
     ];
   }
 
+  /* ---------- Rendu : vue actualités ---------- */
+  function rendreActualites() {
+    var fil = $('fil'); fil.replaceChildren();
+    var items = (D.actualites || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    if (!items.length) { fil.appendChild(el('li', {}, [vide('Pas encore d’actualité', 'Le fil se remplira à la prochaine mise à jour.')])); return; }
+    items.forEach(function (a) {
+      fil.appendChild(el('li', { classe: 'fil__item' }, [
+        el('time', { classe: 'fil__date', datetime: a.date, texte: dateLisible(a.date) }),
+        el('p', { classe: 'fil__texte', texte: a.texte }),
+        el('div', { classe: 'fil__pied' }, (a.candidats || []).filter(function (id) { return parCandidat[id]; }).map(function (id) {
+          var c = parCandidat[id];
+          return el('button', { type: 'button', classe: 'puce puce--mini', 'data-voir': id, title: 'Voir les propositions de ' + c.nom }, [
+            el('span', { classe: 'puce__pastille', style: { background: c.couleur }, 'aria-hidden': 'true' }), c.nom
+          ]);
+        }).concat([lienSource(a.source, true)]))
+      ]));
+    });
+  }
+
   /* ---------- Navigation ---------- */
   function montrerVue(vue) {
     etat.vue = vue;
-    ['liste', 'comparer', 'candidats'].forEach(function (v) {
+    VUES.forEach(function (v) {
       $('vue-' + v).hidden = v !== vue;
       document.querySelector('.onglet[data-vue="' + v + '"]').setAttribute('aria-pressed', String(v === vue));
     });
     if (vue === 'liste') { rendrePucesFiltres(); rendreListe(); }
     if (vue === 'comparer') rendreComparer();
     if (vue === 'candidats') rendreCandidats();
+    if (vue === 'actualites') rendreActualites();
     ecrireStockage();
+  }
+
+  function voirCandidat(id) {
+    etat.candidats = [id]; etat.themes = []; etat.recherche = ''; $('recherche').value = '';
+    etat.seulementFavoris = false; $('seulement-favoris').checked = false;
+    montrerVue('liste'); window.scrollTo(0, 0);
   }
 
   function basculer(liste, id) {
@@ -353,7 +404,7 @@
   /* ---------- En-tête ---------- */
   function rendreEntete() {
     var e = D.election || {};
-    $('sous-titre').textContent = pluriel(D.propositions.length, 'proposition') + ' · ' + pluriel(D.candidats.filter(function (c) { return c.nb; }).length, 'candidat');
+    $('sous-titre').textContent = pluriel(D.propositions.length, 'proposition') + ' · ' + pluriel(D.candidats.filter(function (c) { return c.nb && !estRetire(c); }).length, 'candidat');
     if (e.premier_tour) {
       var jours = Math.ceil((new Date(e.premier_tour + 'T08:00:00') - new Date()) / 86400000);
       var cr = $('compte-rebours'); cr.replaceChildren();
@@ -361,6 +412,7 @@
         cr.appendChild(el('strong', { texte: 'J – ' + jours }));
         cr.appendChild(document.createTextNode('1er tour · ' + new Date(e.premier_tour + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })));
         cr.title = e.note || '';
+        if (e.source) cr.appendChild(el('small', { classe: 'compte-rebours__alerte', texte: 'date à confirmer' }));
       } else cr.hidden = true;
     }
     $('pied-maj').textContent = 'Données mises à jour le ' + dateLisible(D.mise_a_jour) + '. ' + (D.avertissement || '');
@@ -405,11 +457,13 @@
     });
     $('cmp-theme').addEventListener('change', function (e) { etat.cmpTheme = e.target.value; ecrireStockage(); rendreComparer(); });
 
+    $('fil').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-voir]'); if (!b) return;
+      voirCandidat(b.getAttribute('data-voir'));
+    });
     $('grille-candidats').addEventListener('click', function (e) {
       var b = e.target.closest('[data-voir]'); if (!b) return;
-      etat.candidats = [b.getAttribute('data-voir')]; etat.themes = []; etat.recherche = ''; $('recherche').value = '';
-      etat.seulementFavoris = false; $('seulement-favoris').checked = false;
-      montrerVue('liste'); window.scrollTo(0, 0);
+      voirCandidat(b.getAttribute('data-voir'));
     });
 
     // Raccourci clavier : « / » place le curseur dans la recherche

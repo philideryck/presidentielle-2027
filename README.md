@@ -8,7 +8,8 @@ Double-clique sur `index.html` : elle s'ouvre dans le navigateur, sans installat
 
 - **Propositions** : recherche (insensible aux accents, raccourci `/`), filtres par candidat et par thème, étoile pour garder une proposition en favori.
 - **Comparer** : jusqu'à 4 candidats côte à côte, sur un thème ou sur tous.
-- **Candidats** : la liste des candidats déclarés, avec la date de candidature ; toucher une fiche affiche ses propositions.
+- **Candidats** : la liste des candidats déclarés, avec la date de candidature ; toucher une fiche affiche ses propositions. Les candidats retirés restent visibles en fin de liste, grisés.
+- **Actualités** : le fil daté de la campagne (candidatures, retraits, ralliements, calendrier), chaque étape avec sa source.
 
 Les filtres, la vue ouverte et les favoris sont retenus dans le navigateur.
 
@@ -16,9 +17,10 @@ Les filtres, la vue ouverte et les favoris sont retenus dans le navigateur.
 
 Tout est dans `donnees/propositions.json` :
 
-- `candidats` : id, nom, parti, date de déclaration, couleur, note éventuelle ;
+- `candidats` : id, nom, parti, date de déclaration, couleur, note éventuelle, `statut` (`declare`, `retire` avec la date `retrait`, ou `en-suspens`) ;
 - `themes` : id, nom, icône ;
-- `propositions` : id stable, candidat, thème, texte, et `source` (`nom`, `url`, `date`).
+- `propositions` : id stable, candidat, thème, texte, et `source` (`nom`, `url`, `date`) ;
+- `actualites` : date, texte, candidats concernés et source, pour le fil de la campagne.
 
 Pour ajouter ou corriger une proposition, modifie le JSON puis lance :
 
@@ -30,6 +32,6 @@ Ce script vérifie les données (candidat et thème connus, source en https, id 
 
 ## Limites à connaître
 
-- Données arrêtées au 24 novembre 2026. Plusieurs candidats n'ont pas encore publié de programme complet : leurs propositions viennent d'interviews, de livrets ou de contre-budgets.
-- Certaines propositions renvoient à un comparateur (iFRAP, Votons 2027, Voter en 2027) plutôt qu'à la source d'origine. Elles sont marquées comme telles.
-- Être déclaré ne garantit pas d'être sur le bulletin : il faut 500 parrainages d'élus, à réunir d'ici le 12 mars 2027. Les dates du scrutin (18 avril et 2 mai 2027) sont pressenties tant que le décret de convocation n'est pas paru.
+- Données arrêtées au 10 décembre 2026. Plusieurs candidats n'ont pas encore publié de programme complet : leurs propositions viennent d'interviews, de livrets ou de contre-budgets.
+- Certaines propositions renvoient à un comparateur (iFRAP, Votons 2027, Voter en 2027) plutôt qu'à la source d'origine. Elles sont marquées « via comparateur » dans l'appli.
+- Être déclaré ne garantit pas d'être sur le bulletin : il faut 500 parrainages d'élus, à réunir d'ici le 12 mars 2027. Les dates du scrutin (18 avril et 2 mai 2027) restent à confirmer : le 9 décembre 2026, le président a demandé de nouvelles consultations, avec les 11 et 25 avril comme seule alternative évoquée.
