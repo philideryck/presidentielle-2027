@@ -31,6 +31,17 @@ d.propositions.forEach((p, i) => {
   if (!p.source || !/^https:\/\//.test(p.source.url || '')) erreurs.push(`${ou} : source sans lien https`);
 });
 
+(d.actualites || []).forEach((a, i) => {
+  const ou = `actualité n°${i + 1}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '')) erreurs.push(`${ou} : date invalide`);
+  if (!a.texte) erreurs.push(`${ou} : texte vide`);
+  (a.candidats || []).forEach(id => { if (!candidats.has(id)) erreurs.push(`${ou} : candidat inconnu « ${id} »`); });
+  if (!a.source || !/^https:\/\//.test(a.source.url || '')) erreurs.push(`${ou} : source sans lien https`);
+});
+d.candidats.forEach(c => {
+  if (c.statut && !['declare', 'retire', 'en-suspens'].includes(c.statut)) erreurs.push(`candidat ${c.id} : statut inconnu « ${c.statut} »`);
+});
+
 if (erreurs.length) {
   console.error('Données invalides :\n- ' + erreurs.join('\n- '));
   process.exit(1);
@@ -38,4 +49,4 @@ if (erreurs.length) {
 
 const entete = '/* Fichier généré par outils/construire.js à partir de propositions.json. Ne pas modifier à la main. */\n';
 fs.writeFileSync(cible, entete + 'window.DONNEES_2027 = ' + JSON.stringify(d, null, 1) + ';\n');
-console.log(`OK : ${d.propositions.length} propositions, ${d.candidats.length} candidats, ${d.themes.length} thèmes → donnees/propositions.js`);
+console.log(`OK : ${d.propositions.length} propositions, ${d.candidats.length} candidats, ${d.themes.length} thèmes, ${(d.actualites || []).length} actualités → donnees/propositions.js`);

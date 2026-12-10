@@ -81,6 +81,11 @@ a { color: var(--bleu-moyen); }
 }
 @media (hover: hover) { .onglet:hover { color: #fff; } }
 .onglet[aria-pressed="true"] { color: #fff; border-bottom-color: #fff; }
+/* Sur petit écran, 4 onglets : l'icône passe au-dessus du libellé pour tout faire tenir */
+@media (max-width: 519px) {
+  .onglet { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .78rem; padding: 8px 2px 10px; min-width: 0; }
+  .onglet span { font-size: 1.15rem; }
+}
 
 /* ---------- Contenu ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: var(--marge); padding-bottom: 40px; }
@@ -246,3 +251,23 @@ button.fiche:hover { box-shadow: var(--ombre-haute); border-color: #cbd5e0; }
   .onglets, .filtres, .favori { display: none; }
   .carte { break-inside: avoid; box-shadow: none; }
 }
+
+/* ---------- Statuts, sources indirectes, fil d'actualité ---------- */
+.statut { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: middle; letter-spacing: .02em; }
+.statut--retire { background: #edf2f7; color: #4a5568; border: 1px solid #cbd5e0; }
+.statut--suspens { background: #fffaf0; color: #9c4221; border: 1px solid #fbd38d; }
+.carte--retire { opacity: .72; }
+.carte--retire:hover { opacity: 1; }
+.puce--retire { text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); opacity: .75; }
+.fiche--retire { opacity: .6; }
+.source-bloc { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.indirecte { font-size: .7rem; font-weight: 700; color: #975a16; background: #fefcbf; border-radius: 6px; padding: 1px 6px; cursor: help; }
+.compte-rebours__alerte { display: block; font-size: .68rem; opacity: .85; font-style: italic; }
+
+.fil { list-style: none; margin: 18px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--bleu-clair); }
+.fil__item { position: relative; background: #fff; border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.fil__item::before { content: ""; position: absolute; left: -27px; top: 16px; width: 13px; height: 13px; border-radius: 50%; background: var(--bleu-moyen, #2b6cb0); border: 3px solid #fff; box-shadow: 0 0 0 1px #cbd5e0; }
+.fil__date { font-size: .8rem; font-weight: 700; color: var(--bleu-moyen, #2b6cb0); }
+.fil__texte { margin: 4px 0 8px; line-height: 1.45; }
+.fil__pied { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .85rem; }
+.puce--mini { padding: 3px 10px; font-size: .8rem; }

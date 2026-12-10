@@ -1,10 +1,15 @@
 /* Fichier généré par outils/construire.js à partir de propositions.json. Ne pas modifier à la main. */
 window.DONNEES_2027 = {
- "mise_a_jour": "2026-11-24",
+ "mise_a_jour": "2026-12-10",
  "election": {
   "premier_tour": "2027-04-18",
   "second_tour": "2027-05-02",
-  "note": "Dates pressenties : le décret de convocation n'est pas encore paru. Les 500 parrainages sont à réunir d'ici le 12 mars 2027."
+  "note": "Dates en discussion : le 9 décembre 2026, Emmanuel Macron a demandé au ministre de l'Intérieur de nouvelles consultations. Seule alternative évoquée : 11 et 25 avril 2027. Les 500 parrainages sont à réunir d'ici le 12 mars 2027.",
+  "source": {
+   "nom": "Euronews",
+   "url": "https://fr.euronews.com/2026/12/09/election-presidentielle-emmanuel-macron-lance-des-consultations-pour-modifier-les-dates-du",
+   "date": "2026-12-09"
+  }
  },
  "avertissement": "Être déclaré ne garantit pas d'être sur le bulletin : il faut 500 parrainages d'élus.",
  "themes": [
@@ -92,7 +97,8 @@ window.DONNEES_2027 = {
    "parti_court": "RN",
    "declaration": "2026-07-07",
    "couleur": "#1d3f8f",
-   "note": "Éligibilité suspendue à la décision de la Cour de cassation (annoncée pour le 16 décembre 2026). Pas encore de programme présidentiel publié : mesures tirées des contre-budgets du groupe RN et de ses déclarations."
+   "note": "Condamnée en appel en juillet 2026, peine suspendue par son pourvoi. Selon la Cour de cassation (10 décembre 2026), l'audience « devrait se tenir » le 4 mars 2027, pour une décision avant le 1er tour si aucune QPC n'est transmise. Pas encore de programme présidentiel publié.",
+   "statut": "declare"
   },
   {
    "id": "philippe",
@@ -100,7 +106,8 @@ window.DONNEES_2027 = {
    "parti": "Horizons",
    "parti_court": "Horizons",
    "declaration": "2024-09-03",
-   "couleur": "#1aa3b8"
+   "couleur": "#1aa3b8",
+   "statut": "declare"
   },
   {
    "id": "attal",
@@ -108,7 +115,8 @@ window.DONNEES_2027 = {
    "parti": "Renaissance",
    "parti_court": "Renaissance",
    "declaration": "2026-05-22",
-   "couleur": "#e8a317"
+   "couleur": "#e8a317",
+   "statut": "declare"
   },
   {
    "id": "retailleau",
@@ -117,7 +125,8 @@ window.DONNEES_2027 = {
    "parti_court": "LR",
    "declaration": "2026-04-19",
    "couleur": "#2b6cb0",
-   "note": "Investi par les adhérents LR le 19 avril 2026."
+   "note": "Investi par les adhérents LR le 19 avril 2026.",
+   "statut": "declare"
   },
   {
    "id": "melenchon",
@@ -126,7 +135,8 @@ window.DONNEES_2027 = {
    "parti_court": "LFI",
    "declaration": "2026-05-03",
    "couleur": "#c53030",
-   "note": "Programme « L'Avenir en commun », 5e édition présentée le 6 novembre 2026."
+   "note": "Programme « L'Avenir en commun », 5e édition présentée le 6 novembre 2026.",
+   "statut": "declare"
   },
   {
    "id": "glucksmann",
@@ -135,7 +145,8 @@ window.DONNEES_2027 = {
    "parti_court": "Place publique",
    "declaration": "2026-08-23",
    "couleur": "#d53f8c",
-   "note": "Vainqueur de la primaire de la gauche d'octobre 2026."
+   "note": "Vainqueur de la primaire de la gauche d'octobre 2026.",
+   "statut": "declare"
   },
   {
    "id": "roussel",
@@ -144,7 +155,8 @@ window.DONNEES_2027 = {
    "parti_court": "PCF",
    "declaration": "2026-09-06",
    "couleur": "#9b2c2c",
-   "note": "Désigné par les militants le 6 septembre 2026."
+   "note": "Désigné par les militants le 6 septembre 2026.",
+   "statut": "declare"
   },
   {
    "id": "tondelier",
@@ -153,7 +165,8 @@ window.DONNEES_2027 = {
    "parti_court": "Écologistes",
    "declaration": "2025-10-22",
    "couleur": "#2f855a",
-   "note": "Désignation à confirmer par le vote des adhérents écologistes du 10 au 13 décembre 2026."
+   "note": "Accord annoncé le 30 novembre 2026 avec LFI : les Écologistes ne présenteraient pas de candidat et soutiendraient Jean-Luc Mélenchon. Les adhérents votent du 10 au 13 décembre 2026.",
+   "statut": "en-suspens"
   },
   {
    "id": "ruffin",
@@ -161,7 +174,10 @@ window.DONNEES_2027 = {
    "parti": "Debout !",
    "parti_court": "Debout !",
    "declaration": "2025-04-01",
-   "couleur": "#dd6b20"
+   "couleur": "#dd6b20",
+   "statut": "retire",
+   "retrait": "2026-11-21",
+   "note": "S'est retiré le 21 novembre 2026, faute de primaire de toute la gauche, sans soutenir d'autre candidat. Ses propositions restent affichées pour mémoire."
   },
   {
    "id": "zemmour",
@@ -169,7 +185,9 @@ window.DONNEES_2027 = {
    "parti": "Reconquête",
    "parti_court": "Reconquête",
    "declaration": "2026-09-17",
-   "couleur": "#4a5568"
+   "couleur": "#4a5568",
+   "statut": "declare",
+   "note": "Candidat annoncé le 17 septembre 2026 sur BFMTV, déclaration officialisée sur TF1 le 10 novembre 2026."
   },
   {
    "id": "lisnard",
@@ -177,7 +195,8 @@ window.DONNEES_2027 = {
    "parti": "Nouvelle Énergie",
    "parti_court": "Nouvelle Énergie",
    "declaration": "2026-03-31",
-   "couleur": "#3182ce"
+   "couleur": "#3182ce",
+   "statut": "declare"
   },
   {
    "id": "villepin",
@@ -186,7 +205,8 @@ window.DONNEES_2027 = {
    "parti_court": "France humaniste",
    "declaration": "2026-11-20",
    "couleur": "#6b46c1",
-   "note": "Candidature officialisée le 20 novembre 2026 (selon LCP)."
+   "note": "Candidature officialisée le 20 novembre 2026 (selon LCP).",
+   "statut": "declare"
   },
   {
    "id": "dupont-aignan",
@@ -194,7 +214,8 @@ window.DONNEES_2027 = {
    "parti": "Debout la France",
    "parti_court": "DLF",
    "declaration": "2026-09-19",
-   "couleur": "#2c5282"
+   "couleur": "#2c5282",
+   "statut": "declare"
   },
   {
    "id": "arthaud",
@@ -202,7 +223,8 @@ window.DONNEES_2027 = {
    "parti": "Lutte ouvrière",
    "parti_court": "LO",
    "declaration": "2025-12-08",
-   "couleur": "#e53e3e"
+   "couleur": "#e53e3e",
+   "statut": "declare"
   },
   {
    "id": "asselineau",
@@ -210,7 +232,8 @@ window.DONNEES_2027 = {
    "parti": "Union populaire républicaine",
    "parti_court": "UPR",
    "declaration": null,
-   "couleur": "#319795"
+   "couleur": "#319795",
+   "statut": "declare"
   },
   {
    "id": "batho",
@@ -218,7 +241,8 @@ window.DONNEES_2027 = {
    "parti": "Génération écologie",
    "parti_court": "GE",
    "declaration": "2025-11-25",
-   "couleur": "#38a169"
+   "couleur": "#38a169",
+   "statut": "declare"
   },
   {
    "id": "kazib",
@@ -226,7 +250,8 @@ window.DONNEES_2027 = {
    "parti": "Révolution permanente",
    "parti_court": "RP",
    "declaration": "2026-06-01",
-   "couleur": "#c05621"
+   "couleur": "#c05621",
+   "statut": "declare"
   },
   {
    "id": "labib",
@@ -235,7 +260,8 @@ window.DONNEES_2027 = {
    "parti_court": "NPA-R",
    "declaration": "2026-06-17",
    "couleur": "#b83280",
-   "note": "Pas de programme publié : propositions tirées de son discours à la Fête de l'Humanité."
+   "note": "Pas de programme publié : propositions tirées de son discours à la Fête de l'Humanité.",
+   "statut": "declare"
   },
   {
    "id": "philippot",
@@ -243,7 +269,8 @@ window.DONNEES_2027 = {
    "parti": "Les Patriotes",
    "parti_court": "Les Patriotes",
    "declaration": "2026-05-09",
-   "couleur": "#2a4365"
+   "couleur": "#2a4365",
+   "statut": "declare"
   },
   {
    "id": "polony",
@@ -252,7 +279,8 @@ window.DONNEES_2027 = {
    "parti_court": "SE",
    "declaration": "2026-10-14",
    "couleur": "#805ad5",
-   "note": "Pas encore de programme écrit : propositions tirées de ses interviews."
+   "note": "Pas encore de programme écrit : propositions tirées de ses interviews.",
+   "statut": "declare"
   },
   {
    "id": "riner",
@@ -261,7 +289,8 @@ window.DONNEES_2027 = {
    "parti_court": "SE",
    "declaration": "2026-11-09",
    "couleur": "#718096",
-   "note": "Programme pas encore publié : seules ses premières orientations sont connues."
+   "note": "Programme pas encore publié : seules ses premières orientations sont connues.",
+   "statut": "declare"
   },
   {
    "id": "lalanne",
@@ -269,7 +298,8 @@ window.DONNEES_2027 = {
    "parti": "France Libre",
    "parti_court": "France Libre",
    "declaration": "2026-08-19",
-   "couleur": "#975a16"
+   "couleur": "#975a16",
+   "statut": "declare"
   },
   {
    "id": "markovic",
@@ -278,7 +308,64 @@ window.DONNEES_2027 = {
    "parti_court": "Animaliste",
    "declaration": "2026-10-02",
    "couleur": "#48bb78",
-   "note": "Propositions relevées par le site ÉlyséeScope, sans source primaire à ce jour."
+   "note": "Propositions relevées par le site ÉlyséeScope, sans source primaire à ce jour.",
+   "statut": "declare"
+  },
+  {
+   "id": "cazeneuve",
+   "nom": "Bernard Cazeneuve",
+   "parti": "La Convention",
+   "parti_court": "LC",
+   "declaration": "2026-04-28",
+   "couleur": "#e05d8a",
+   "note": "S'est dit « prêt à être candidat » dans Le Figaro le 28 avril 2026, sans passer par la primaire de la gauche. Un comparateur le dit retiré depuis le 2 décembre, ce qu'aucun média consulté ne confirme. Propositions relevées par des comparateurs d'après sa « Lettre aux Français » de juillet 2026.",
+   "statut": "declare"
+  },
+  {
+   "id": "becht",
+   "nom": "Olivier Becht",
+   "parti": "Sans étiquette (« extrême centre »)",
+   "parti_court": "SE",
+   "declaration": "2026-09-24",
+   "couleur": "#5a67d8",
+   "note": "Ancien ministre, candidature annoncée dans Paris Match. Propositions tirées de son livre-programme, via un comparateur.",
+   "statut": "declare"
+  },
+  {
+   "id": "branco",
+   "nom": "Juan Branco",
+   "parti": "Les Ruches",
+   "parti_court": "Ruches",
+   "couleur": "#744210",
+   "note": "Propositions tirées du projet « La Voie » des Ruches, via un comparateur.",
+   "statut": "declare"
+  },
+  {
+   "id": "egger",
+   "nom": "Clara Egger",
+   "parti": "Solution démocratique",
+   "parti_court": "SD",
+   "couleur": "#0987a0",
+   "note": "Candidature recensée par Toute l'Europe (3 décembre 2026). Aucune proposition sourcée recensée pour l'instant.",
+   "statut": "declare"
+  },
+  {
+   "id": "mikolajczak",
+   "nom": "Antoine Mikolajczak",
+   "parti": "Équinoxe",
+   "parti_court": "Équinoxe",
+   "couleur": "#4c51bf",
+   "note": "Candidature recensée par Toute l'Europe (3 décembre 2026). Aucune proposition sourcée recensée pour l'instant.",
+   "statut": "declare"
+  },
+  {
+   "id": "mathieu",
+   "nom": "Benoît Mathieu",
+   "parti": "Sans étiquette",
+   "parti_court": "SE",
+   "couleur": "#a0aec0",
+   "note": "Candidature recensée par Toute l'Europe (3 décembre 2026). Aucune proposition sourcée recensée pour l'instant.",
+   "statut": "declare"
   }
  ],
  "propositions": [
@@ -2546,6 +2633,435 @@ window.DONNEES_2027 = {
     "nom": "ÉlyséeScope 2027",
     "url": "https://www.elyseescope.com/questions/mira-markovic-point-campagne-20261119",
     "date": "2026-11-18"
+   }
+  },
+  {
+   "id": "cazeneuve-01",
+   "candidat": "cazeneuve",
+   "theme": "economie",
+   "texte": "« Règle d'or sociale » : toute exonération de cotisations décidée par l'État serait compensée à l'euro près à la Sécurité sociale (retour à la loi Veil), avec un équilibre des comptes apprécié sur un cycle de cinq ans.",
+   "source": {
+    "nom": "Votons 2027 (comparateur, d'après bc2027.fr)",
+    "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "cazeneuve-02",
+   "candidat": "cazeneuve",
+   "theme": "travail",
+   "texte": "Retraites : privilégier l'allongement de la durée de cotisation plutôt que le recul de l'âge légal, en reprenant « sur des bases nouvelles et négociées » la trajectoire de 2014, et rétablir le départ anticipé pour pénibilité (port de charges, postures, vibrations, risques chimiques).",
+   "source": {
+    "nom": "MonVote2027 (d'après la « Lettre aux Français »)",
+    "url": "https://monvote2027.fr/candidat/cazeneuve",
+    "date": "2026-07-15"
+   }
+  },
+  {
+   "id": "cazeneuve-03",
+   "candidat": "cazeneuve",
+   "theme": "education",
+   "texte": "Aide supplémentaire d'au moins 2 000 € pour chaque étudiant boursier pendant ses deux premières années, et « avance jeunesse » de 3 000 € pour les 18-24 ans sans diplôme ni emploi, sous conditions de ressources.",
+   "source": {
+    "nom": "Poligraph (comparateur)",
+    "url": "https://poligraph.fr/elections/presidentielle-2027/candidats/bernard-cazeneuve",
+    "date": "2026-10-31"
+   }
+  },
+  {
+   "id": "cazeneuve-04",
+   "candidat": "cazeneuve",
+   "theme": "social",
+   "texte": "Petite enfance : cadre national unifié (compétences vérifiées, formation, rémunération revalorisée, inspections régulières) et dispositif national de signalement avec réponse obligatoire sous délai fixe.",
+   "source": {
+    "nom": "Votons 2027 (comparateur, d'après bc2027.fr)",
+    "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "cazeneuve-05",
+   "candidat": "cazeneuve",
+   "theme": "logement",
+   "texte": "Grand plan de constructions et de rénovations, social et écologique, avec des mécanismes d'accession à la propriété pour faire baisser les prix.",
+   "source": {
+    "nom": "MonVote2027 (d'après la « Lettre aux Français »)",
+    "url": "https://monvote2027.fr/candidat/cazeneuve",
+    "date": "2026-07-15"
+   }
+  },
+  {
+   "id": "cazeneuve-06",
+   "candidat": "cazeneuve",
+   "theme": "institutions",
+   "texte": "Retour au septennat, engagement de responsabilité du Premier ministre devant le Parlement dès son entrée en fonction, usage encadré du 49.3 et des ordonnances, et une dose de proportionnelle aux législatives.",
+   "source": {
+    "nom": "MonVote2027 (d'après la « Lettre aux Français »)",
+    "url": "https://monvote2027.fr/candidat/cazeneuve",
+    "date": "2026-07-15"
+   }
+  },
+  {
+   "id": "cazeneuve-07",
+   "candidat": "cazeneuve",
+   "theme": "ecologie",
+   "texte": "Maintien du nucléaire avec un renouvellement planifié du parc, en complément des renouvelables, et création d'une « DATAR du climat » rattachée au Premier ministre.",
+   "source": {
+    "nom": "Poligraph (comparateur)",
+    "url": "https://poligraph.fr/elections/presidentielle-2027/candidats/bernard-cazeneuve",
+    "date": "2026-10-31"
+   }
+  },
+  {
+   "id": "cazeneuve-08",
+   "candidat": "cazeneuve",
+   "theme": "defense",
+   "texte": "Réarmement « non pour préparer la guerre, mais pour l'éviter », maintien dans l'OTAN et réflexion sur l'apport de la dissuasion nucléaire française à la défense européenne, y compris avec le Royaume-Uni.",
+   "source": {
+    "nom": "MonVote2027 (d'après la « Lettre aux Français »)",
+    "url": "https://monvote2027.fr/candidat/cazeneuve",
+    "date": "2026-07-15"
+   }
+  },
+  {
+   "id": "cazeneuve-09",
+   "candidat": "cazeneuve",
+   "theme": "securite",
+   "texte": "Sortir « du tout-comparution immédiate et de la prison par défaut » pour les délits non violents, en privilégiant bracelet électronique, travaux d'intérêt général et sursis.",
+   "source": {
+    "nom": "MonVote2027 (d'après la « Lettre aux Français »)",
+    "url": "https://monvote2027.fr/candidat/cazeneuve",
+    "date": "2026-07-15"
+   }
+  },
+  {
+   "id": "cazeneuve-10",
+   "candidat": "cazeneuve",
+   "theme": "sante",
+   "texte": "Faire de la santé mentale une « grande cause nationale », avec la formation des personnels de santé et de l'éducation.",
+   "source": {
+    "nom": "Poligraph (comparateur)",
+    "url": "https://poligraph.fr/elections/presidentielle-2027/candidats/bernard-cazeneuve",
+    "date": "2026-10-31"
+   }
+  },
+  {
+   "id": "becht-01",
+   "candidat": "becht",
+   "theme": "travail",
+   "texte": "« CDI universel » garanti par l'État via une « Entreprise pour l'Emploi », jamais payé sous le SMIC, qui remplacerait assurance chômage, RSA et aides au logement, pour plus de 20 milliards d'euros d'économies par an.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-02",
+   "candidat": "becht",
+   "theme": "pouvoir-achat",
+   "texte": "« Bouclier travail » : 60 % de toute hausse de revenu reviendrait net au salarié (contre 40 % aujourd'hui selon lui), avec l'objectif de +25 % de pouvoir d'achat en dix ans.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-03",
+   "candidat": "becht",
+   "theme": "travail",
+   "texte": "Retraite par points négociée avec les partenaires sociaux puis soumise à référendum, aucune pension inférieure à 1 200 € par mois pour une carrière complète, et 12 mois sabbatiques rémunérés sur la vie.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-04",
+   "candidat": "becht",
+   "theme": "education",
+   "texte": "Salaire de début de carrière porté à 1,8 SMIC pour les professeurs des écoles et 2,3 SMIC pour les agrégés ; suppression de Parcoursup au profit d'une épreuve complémentaire du bac.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-05",
+   "candidat": "becht",
+   "theme": "sante",
+   "texte": "Médecin traitant et pharmacie à moins de 30 minutes avec consultation sous 48 heures, spécialiste à moins d'une heure sous trois mois, examens (scanner, IRM) en moins d'un mois.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-06",
+   "candidat": "becht",
+   "theme": "ecologie",
+   "texte": "Production massive de carburants de synthèse pour remplacer les carburants fossiles sans changer les moteurs : environ 150 milliards d'euros sur 20 ans, neutralité carbone visée dès 2045.",
+   "source": {
+    "nom": "Sud Radio",
+    "url": "https://www.sudradio.fr/politique/qui-est-olivier-becht-cet-ancien-ministre-qui-se-lance-dans-la-course-a-lelysee",
+    "date": "2026-10-08"
+   }
+  },
+  {
+   "id": "becht-07",
+   "candidat": "becht",
+   "theme": "securite",
+   "texte": "10 000 policiers supplémentaires et des « centres de redressement » encadrés par d'anciens militaires, où les délinquants travaillent et apprennent un métier.",
+   "source": {
+    "nom": "Sud Radio",
+    "url": "https://www.sudradio.fr/politique/qui-est-olivier-becht-cet-ancien-ministre-qui-se-lance-dans-la-course-a-lelysee",
+    "date": "2026-10-08"
+   }
+  },
+  {
+   "id": "becht-08",
+   "candidat": "becht",
+   "theme": "europe",
+   "texte": "« Europe des trois cercles » : une confédération de 6 à 10 États volontaires, avec une capitale dans l'eurodistrict Strasbourg-Kehl ; la France garderait seule la décision nucléaire.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "becht-09",
+   "candidat": "becht",
+   "theme": "institutions",
+   "texte": "Reconnaissance du vote blanc, référendum d'initiative citoyenne pour saisir l'Assemblée, et un « Pacte des territoires » de 10 milliards d'euros sur cinq ans (100 millions par département).",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après le livre-programme)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-01",
+   "candidat": "branco",
+   "theme": "economie",
+   "texte": "Nationalisation de l'électricité, de l'eau, de la santé, des télécoms et des autoroutes, et suppression de plus de 300 taxes, cotisations et impôts.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-02",
+   "candidat": "branco",
+   "theme": "pouvoir-achat",
+   "texte": "SMIC porté à 1 500 € net, baisse des prélèvements sauf pour les 10 % les plus aisés, et TVA relevée de dix points sur le luxe et les produits alimentaires ultra-transformés.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-03",
+   "candidat": "branco",
+   "theme": "education",
+   "texte": "Hausse immédiate de 30 % des budgets des universités et de la recherche publique, financée par la suppression du crédit d'impôt recherche ; gratuité des études et fin de Parcoursup.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-04",
+   "candidat": "branco",
+   "theme": "sante",
+   "texte": "Sécurité sociale intégrale remplaçant les mutuelles, fin de la tarification à l'acte, suppression des ARS, remboursement intégral des soins dentaires et des consultations de psychologue.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-05",
+   "candidat": "branco",
+   "theme": "logement",
+   "texte": "Surtaxe sur les 3 % de Français multipropriétaires et obligation de déclarer les logements vides depuis plus de douze mois.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-06",
+   "candidat": "branco",
+   "theme": "securite",
+   "texte": "Municipalisation de la police nationale (hors police judiciaire et maintien de l'ordre), gardes à vue limitées à 24 heures et récépissé de contrôle d'identité.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-07",
+   "candidat": "branco",
+   "theme": "europe",
+   "texte": "Référendum sur la sortie de l'Union européenne, de l'euro et de l'OTAN, et arrêt des livraisons d'armes à l'Ukraine.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "branco-08",
+   "candidat": "branco",
+   "theme": "institutions",
+   "texte": "Assemblée constituante élue pour 12 mois (deux tiers à la proportionnelle, un tiers tiré au sort), suppression du poste de Premier ministre et RIC en toutes matières.",
+   "source": {
+    "nom": "Comparons2027 (comparateur, d'après « La Voie » des Ruches)",
+    "url": "https://comparons2027.com/comparer/olivier-becht-et-juan-branco/",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "zemmour-07",
+   "candidat": "zemmour",
+   "theme": "immigration",
+   "texte": "Expulser un étranger, même en situation régulière, après un an de chômage, ainsi que les détenus étrangers et les personnes en situation irrégulière.",
+   "source": {
+    "nom": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027",
+    "date": "2026-09-18"
+   }
+  },
+  {
+   "id": "zemmour-08",
+   "candidat": "zemmour",
+   "theme": "economie",
+   "texte": "Remplacer la main-d'œuvre immigrée par l'automatisation : « des robots à la place des immigrés ».",
+   "source": {
+    "nom": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027",
+    "date": "2026-09-18"
+   }
+  }
+ ],
+ "actualites": [
+  {
+   "date": "2026-12-10",
+   "texte": "La Cour de cassation annonce que l'audience sur le pourvoi de Marine Le Pen « devrait se tenir » le 4 mars 2027, pour une décision avant le 1er tour si aucune QPC n'est transmise.",
+   "candidats": [
+    "le-pen"
+   ],
+   "source": {
+    "nom": "Euronews",
+    "url": "https://fr.euronews.com/2026/12/10/le-pourvoi-en-cassation-de-marine-le-pen-devrait-se-tenir-le-4-mars-prochain",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "texte": "Début du vote des adhérents des Écologistes (jusqu'au 13 décembre) sur l'accord avec LFI et le soutien à Jean-Luc Mélenchon.",
+   "candidats": [
+    "tondelier",
+    "melenchon"
+   ],
+   "source": {
+    "nom": "Euronews",
+    "url": "https://fr.euronews.com/2026/12/01/presidentielle-la-cheffe-des-ecologistes-marine-tondelier-sallie-a-melenchon",
+    "date": "2026-12-01"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "texte": "Emmanuel Macron demande de nouvelles consultations sur les dates du scrutin : le second tour tomberait au lendemain du 1er mai. Seule alternative évoquée : 11 et 25 avril 2027.",
+   "candidats": [],
+   "source": {
+    "nom": "Euronews",
+    "url": "https://fr.euronews.com/2026/12/09/election-presidentielle-emmanuel-macron-lance-des-consultations-pour-modifier-les-dates-du",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "texte": "Karim Bouamrane, maire PS de Saint-Ouen, retire sa candidature et soutient Raphaël Glucksmann.",
+   "candidats": [
+    "glucksmann"
+   ],
+   "source": {
+    "nom": "LCP",
+    "url": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "texte": "Marine Tondelier annonce un accord avec LFI : les Écologistes renonceraient à leur candidature pour soutenir Jean-Luc Mélenchon, en échange de 95 circonscriptions aux législatives.",
+   "candidats": [
+    "tondelier",
+    "melenchon"
+   ],
+   "source": {
+    "nom": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi",
+    "date": "2026-12-01"
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "texte": "François Ruffin se retire de la course, faute de primaire de toute la gauche, sans soutenir d'autre candidat.",
+   "candidats": [
+    "ruffin"
+   ],
+   "source": {
+    "nom": "LCP",
+    "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+    "date": "2026-11-21"
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "texte": "Dominique de Villepin officialise sa candidature (La France humaniste).",
+   "candidats": [
+    "villepin"
+   ],
+   "source": {
+    "nom": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "texte": "Éric Zemmour officialise sa candidature au journal de TF1.",
+   "candidats": [
+    "zemmour"
+   ],
+   "source": {
+    "nom": "Al Jazeera",
+    "url": "https://aljazeera.com/news/2026/11/10/french-far-right-author-zemmour-launches-second-presidential-bid",
+    "date": "2026-11-10"
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "texte": "Le judoka Teddy Riner annonce sa candidature, « ni de droite, ni de gauche ».",
+   "candidats": [
+    "riner"
+   ],
+   "source": {
+    "nom": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/",
+    "date": "2026-12-03"
    }
   }
  ]

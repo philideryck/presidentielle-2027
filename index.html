@@ -34,6 +34,9 @@
     <button type="button" class="onglet" data-vue="candidats" aria-pressed="false">
       <span aria-hidden="true">👥</span> Candidats
     </button>
+    <button type="button" class="onglet" data-vue="actualites" aria-pressed="false">
+      <span aria-hidden="true">📰</span> Actualités
+    </button>
   </nav>
 </header>
 
@@ -103,6 +106,12 @@
     <h2 class="titre-vue" id="titre-candidats">Les candidats déclarés</h2>
     <p class="aide" id="aide-candidats"></p>
     <div class="grille-candidats" id="grille-candidats"></div>
+  </section>
+  <!-- ============ Vue : actualités ============ -->
+  <section class="vue" id="vue-actualites" aria-labelledby="titre-actualites" hidden>
+    <h2 class="titre-vue" id="titre-actualites">Le fil de la campagne</h2>
+    <p class="aide">Les dernières étapes : candidatures, retraits, ralliements et calendrier. Touche un nom pour voir ses propositions.</p>
+    <ol class="fil" id="fil"></ol>
   </section>
 </main>
 
